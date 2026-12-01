@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script>window.__TT_PATH="/category/Photo";</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lavender Diary :: Lavender Diary</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="./style.css">
+<script>
+/* 검색: 티스토리 기본 코드는 페이지의 첫 번째 검색칸만 읽어서(숨겨진 메인 화면 칸),
+   입력한 그 칸의 값을 직접 읽어 /search/검색어 로 이동 */
+function psSearch(form) {
+  var v = (form.querySelector('input').value || '').trim();
+  if (v) {
+    if (window.psLoaderShow) psLoaderShow();
+    location.href = 'list.html';
+  }
+  return false;
+}
+/* 뒤로 가기: 블로그 안에서 넘어왔으면 이전 페이지로, 외부(검색 등)에서 바로 들어왔으면 홈으로 */
+function psBack() {
+  var fromHere = document.referrer && document.referrer.indexOf(location.origin) === 0;
+  if (window.psLoaderShow) psLoaderShow();
+  if (fromHere && history.length > 1) history.back();
+  else location.href = 'index.html';
+}
+</script>
+</head>
+<body id="tt-body-category">
+
+
+
+<div class="ps-loader" id="psLoader" role="status" aria-label="불러오는 중">
+  <div class="ps-stage ps-stage--load" id="psLoadStage" data-ps-stage data-ps-mobile="width">
+    <img class="ps-loader__chara" src="./images/chara.png" alt="" onerror="this.style.display='none'">
+    <p class="ps-loader__text">LOADING<span>.</span><span>.</span><span>.</span></p>
+    <div class="ps-loader__bar"><i id="psLoadBar"></i></div>
+  </div>
+</div>
+<script>
+(function () {
+  var loader = document.getElementById('psLoader');
+  var stage  = document.getElementById('psLoadStage');
+  var bar    = document.getElementById('psLoadBar');
+  var MIN = 600, MAX = 6000;               /* 최소 0.6초 보이고, 아무리 늦어도 6초 뒤엔 닫힘 */
+  var start = Date.now(), shown = 0, target = 8, raf = 0, total = 0, loaded = 0;
+
+  /* 그려지기 전에 크기부터 맞춰서 처음부터 제자리에 보이게 */
+  (function fit() {
+    var w = window.innerWidth, h = window.innerHeight;
+    var s = w < 900 ? w / 402 : Math.min(w / 1440, h / 1024);   /* 모바일: 다른 화면과 같은 폭 기준 */
+    stage.style.setProperty('--ps-scale', s);
+  })();
+
+  function tick() {
+    shown += (target - shown) * 0.12;
+    if (target - shown < 0.4) shown = target;
+    bar.style.width = shown + '%';
+    if (shown >= 100 && Date.now() - start >= MIN) { hide(); return; }
+    raf = requestAnimationFrame(tick);
+  }
+  function step() {
+    loaded++;
+    if (target < 100) target = Math.max(target, 8 + 87 * loaded / Math.max(total, 1));
+  }
+  function hide() {
+    cancelAnimationFrame(raf);
+    loader.classList.add('is-done');
+  }
+  function finish() { target = 100; }
+
+  /* 진행도: 페이지의 이미지와 화면 배경 이미지가 불러와진 비율 */
+  document.addEventListener('DOMContentLoaded', function () {
+    var list = [];
+    [].forEach.call(document.images, function (img) {
+      if (img.loading !== 'lazy') list.push(img);
+    });
+    var urls = {};
+    [].forEach.call(document.querySelectorAll('.ps-stage'), function (el) {
+      var m = (getComputedStyle(el).backgroundImage || '').match(/url\(["']?(.*?)["']?\)/);
+      if (m && el.offsetParent !== null) urls[m[1]] = 1;
+    });
+    total = list.length + Object.keys(urls).length;
+    list.forEach(function (img) {
+      if (img.complete) step();
+      else { img.addEventListener('load', step); img.addEventListener('error', step); }
+    });
+    Object.keys(urls).forEach(function (u) {
+      var im = new Image(); im.onload = im.onerror = step; im.src = u;
+    });
+    if (!total) finish();
+  });
+  window.addEventListener('load', finish);
+  setTimeout(finish, MAX);
+  raf = requestAnimationFrame(tick);
+
+  /* 다른 페이지로 이동할 때 바로 다시 띄우기 */
+  window.psLoaderShow = function () {
+    cancelAnimationFrame(raf);
+    shown = 0; target = 30; start = Date.now();
+    bar.style.width = '0%';
+    loader.classList.remove('is-done');
+    raf = requestAnimationFrame(function creep() {      /* 다음 페이지가 열릴 때까지 천천히 차오름 */
+      shown += (85 - shown) * 0.02;
+      bar.style.width = shown + '%';
+      raf = requestAnimationFrame(creep);
+    });
+  };
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+    var raw = a.getAttribute('href');
+    if (!raw || raw.charAt(0) === '#' || /^(javascript|mailto|tel):/i.test(raw)) return;
+    var url = new URL(a.href, location.href);
+    if (url.origin !== location.origin) return;
+    if (url.pathname === __TT_PATH && url.search === location.search && url.hash) return;
+    window.psLoaderShow();
+  });
+  /* 뒤로 가기로 돌아왔을 때(페이지가 캐시에서 복원) 로딩 화면 닫기 */
+  window.addEventListener('pageshow', function (e) { if (e.persisted) hide(); });
+})();
+</script>
+
+
+<div class="ps-viewport ps-viewport--main">
+  <div class="ps-stage ps-stage--main" data-ps-stage data-ps-mobile="width">
+
+    
+    <div class="ps-profile">
+      <img src="sample/profile.jpg" alt="Lavender Diary" onerror="this.style.display='none'">
+    </div>
+
+    
+    <picture>
+      <source media="(max-width: 899px)" srcset="./images/bg-up-m.png">
+      <img class="ps-overlay" src="./images/bg-up.png" alt="" onerror="this.style.display='none'">
+    </picture>
+
+    
+    <a class="ps-title" href="index.html"><span>Lavender Diary</span></a>
+
+    
+    <nav class="ps-category" aria-label="카테고리">
+      <ul class="tt_category"><li class=""><a href="list.html" class="link_tit"> 분류 전체보기 <span class="c_cnt">(19)</span> </a><ul class="category_list"><li class=""><a href="list.html" class="link_item"> Daily <span class="c_cnt">(6)</span> </a></li><li class=""><a href="list.html" class="link_item"> Photo <span class="c_cnt">(8)</span> </a></li><li class=""><a href="list-text.html" class="link_item"> Note <span class="c_cnt">(3)</span> </a></li><li class=""><a href="list-text.html" class="link_item"> Wish <span class="c_cnt">(2)</span> </a></li></ul></li></ul>
+    </nav>
+
+    
+    
+    <form class="ps-search" role="search" onsubmit="return psSearch(this)">
+      <button type="submit" aria-label="검색"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+      <input type="text" name="search" value="" placeholder="Search" autocomplete="off">
+    </form>
+    
+
+    
+    <section class="ps-notice">
+      <a class="ps-notice__title" href="post.html">NOTICE</a>
+      <p class="ps-notice__body">스킨 샘플 페이지예요. 카테고리를 눌러 목록과 글 화면도 구경해 보세요.</p>
+    </section>
+
+    
+    <section class="ps-playlist" id="psPlaylist" data-url="">
+      <span class="ps-playlist__label">PLAYLIST</span>
+      <div class="ps-playlist__cover" id="psCover">
+        <img src="sample/cover.jpg" alt="">
+      </div>
+      <div class="ps-playlist__song"><span id="psSong">Lavender Haze (sample)</span></div>
+      <div class="ps-playlist__bar"><i id="psBar"></i></div>
+      <div class="ps-playlist__ctrl">
+        <button type="button" id="psPlay" aria-label="재생">&#9654;</button>
+        <button type="button" id="psPause" aria-label="일시정지">&#10074;&#10074;</button>
+      </div>
+      <div class="ps-playlist__yt" aria-hidden="true"><div id="psYT"></div></div>
+    </section>
+
+    
+    <a class="ps-banner" href="list.html" data-ps-link>WELCOME</a>
+
+    
+    <ul class="ps-banners">
+      
+      
+    </ul>
+
+    
+    <ul class="ps-cards">
+      <li class="ps-card"><div class="ps-card__pic">
+        <a href="post.html" data-ps-link><img src="sample/photo1.jpg" alt=""></a>
+      </div></li>
+      <li class="ps-card"><div class="ps-card__pic">
+        <a href="post.html" data-ps-link><img src="sample/photo2.jpg" alt=""></a>
+      </div></li>
+      <li class="ps-card"><div class="ps-card__pic">
+        <a href="post.html" data-ps-link><img src="sample/photo3.jpg" alt=""></a>
+      </div></li>
+      <li class="ps-card"><div class="ps-card__pic">
+        <a href="post.html" data-ps-link><img src="sample/photo4.jpg" alt=""></a>
+      </div></li>
+    </ul>
+
+    
+    <a class="ps-bookmark" href="" target="_blank" rel="noopener" data-ps-link aria-label="카카오톡">
+      <img class="ps-bookmark__icon" src="./images/kakao.png" alt="" onerror="this.style.display='none'">
+    </a>
+
+  </div>
+</div>
+
+
+
+
+<div class="ps-listpage ps-listpage--gallery" id="psListPage">
+  <div class="ps-viewport ps-viewport--list">
+    <div class="ps-stage ps-stage--list" data-ps-stage data-ps-mobile="width">
+
+      
+      <a class="ps-home" href="index.html" aria-label="홈으로">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2 2.8 11a1 1 0 0 0 1.3 1.5l.9-.8V19a2 2 0 0 0 2 2h3.5v-5.5h3V21H17a2 2 0 0 0 2-2v-7.3l.9.8a1 1 0 0 0 1.3-1.5Z"/></svg>
+      </a>
+
+      
+      
+      <form class="ps-search" role="search" onsubmit="return psSearch(this)">
+        <button type="submit" aria-label="검색"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+        <input type="text" name="search" value="" placeholder="Search" autocomplete="off">
+      </form>
+      
+
+      
+      <div class="ps-gallery">
+        
+        <h2 class="ps-listpage__title">Photo <small>8</small></h2>
+
+        <ul class="ps-gallery__list">
+          
+          <li class="ps-gallery__item">
+            <a href="post.html">
+              <span class="ps-gallery__thumb"><img src="sample/post1.jpg" alt="" loading="lazy"></span>
+              <span class="ps-gallery__info">
+                <strong>창가 자리의 오후</strong>
+                <em>2026.11.30</em>
+                <span class="ps-gallery__summary">오늘은 오랜만에 창가 자리에 앉아 밀린 기록을 정리했어요. 햇빛이 길게 들어와서 책상 위가 따뜻했어요.</span>
+              </span>
+            </a>
+          </li>
+          
+          <li class="ps-gallery__item">
+            <a href="post.html">
+              <span class="ps-gallery__thumb"><img src="sample/post2.jpg" alt="" loading="lazy"></span>
+              <span class="ps-gallery__info">
+                <strong>보라색 꽃다발</strong>
+                <em>2026.11.27</em>
+                <span class="ps-gallery__summary">이 글은 스킨 샘플용으로 채워 둔 예시 글이에요. 실제 블로그에서는 이 자리에 직접 쓴 글과 사진이 들어가요.</span>
+              </span>
+            </a>
+          </li>
+          
+          <li class="ps-gallery__item">
+            <a href="post.html">
+              <span class="ps-gallery__thumb"><img src="sample/post3.jpg" alt="" loading="lazy"></span>
+              <span class="ps-gallery__info">
+                <strong>밤 산책 기록</strong>
+                <em>2026.11.22</em>
+                <span class="ps-gallery__summary">사진, 인용, 목록처럼 여러 형태의 글이 들어가도 스킨의 분위기가 유지되도록 디자인했어요.</span>
+              </span>
+            </a>
+          </li>
+          
+          <li class="ps-gallery__item">
+            <a href="post.html">
+              <span class="ps-gallery__thumb"><img src="sample/post4.jpg" alt="" loading="lazy"></span>
+              <span class="ps-gallery__info">
+                <strong>좋아하는 컵 모음</strong>
+                <em>2026.11.18</em>
+                <span class="ps-gallery__summary">오늘은 오랜만에 창가 자리에 앉아 밀린 기록을 정리했어요. 햇빛이 길게 들어와서 책상 위가 따뜻했어요.</span>
+              </span>
+            </a>
+          </li>
+          
+          <li class="ps-gallery__item">
+            <a href="post.html">
+              <span class="ps-gallery__thumb"><img src="sample/post5.jpg" alt="" loading="lazy"></span>
+              <span class="ps-gallery__info">
+                <strong>주말의 작은 정리</strong>
+                <em>2026.11.12</em>
+                <span class="ps-gallery__summary">이 글은 스킨 샘플용으로 채워 둔 예시 글이에요. 실제 블로그에서는 이 자리에 직접 쓴 글과 사진이 들어가요.</span>
+              </span>
+            </a>
+          </li>
+          
+          <li class="ps-gallery__item">
+            <a href="post.html">
+              <span class="ps-gallery__thumb"><img src="sample/post6.jpg" alt="" loading="lazy"></span>
+              <span class="ps-gallery__info">
+                <strong>새로 산 엽서</strong>
+                <em>2026.11.08</em>
+                <span class="ps-gallery__summary">사진, 인용, 목록처럼 여러 형태의 글이 들어가도 스킨의 분위기가 유지되도록 디자인했어요.</span>
+              </span>
+            </a>
+          </li>
+          
+          <li class="ps-gallery__item">
+            <a href="post.html">
+              <span class="ps-gallery__thumb"><img src="sample/post7.jpg" alt="" loading="lazy"></span>
+              <span class="ps-gallery__info">
+                <strong>첫눈 오던 날</strong>
+                <em>2026.11.03</em>
+                <span class="ps-gallery__summary">오늘은 오랜만에 창가 자리에 앉아 밀린 기록을 정리했어요. 햇빛이 길게 들어와서 책상 위가 따뜻했어요.</span>
+              </span>
+            </a>
+          </li>
+          
+          <li class="ps-gallery__item">
+            <a href="post.html">
+              <span class="ps-gallery__thumb"><img src="sample/post8.jpg" alt="" loading="lazy"></span>
+              <span class="ps-gallery__info">
+                <strong>11월의 위시리스트</strong>
+                <em>2026.11.01</em>
+                <span class="ps-gallery__summary">이 글은 스킨 샘플용으로 채워 둔 예시 글이에요. 실제 블로그에서는 이 자리에 직접 쓴 글과 사진이 들어가요.</span>
+              </span>
+            </a>
+          </li>
+          
+        </ul>
+
+        
+        
+        <nav class="ps-paging" aria-hidden="true">
+          <a class="no-more-prev">이전</a>
+          <a class="selected"><span class="selected">1</span></a>
+          <a class="ps-paging__next" class="no-more-next">다음</a>
+        </nav>
+        
+        <p class="ps-gallery__more" hidden>불러오는 중…</p>
+      </div>
+
+      
+      <button type="button" class="ps-slide-btn ps-slide-btn--prev" aria-label="이전 글">
+        <svg viewBox="0 0 10 16"><path d="M9 1 1 8l8 7Z"/></svg>
+      </button>
+      <button type="button" class="ps-slide-btn ps-slide-btn--next" aria-label="다음 글">
+        <svg viewBox="0 0 10 16"><path d="M1 1l8 7-8 7Z"/></svg>
+      </button>
+
+      
+      <a class="ps-bookmark" href="" target="_blank" rel="noopener" data-ps-link aria-label="카카오톡">
+        <img class="ps-bookmark__icon" src="./images/kakao.png" alt="" onerror="this.style.display='none'">
+      </a>
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+(function () {
+  /* ---------- 1. 스테이지 크기 맞추기 (모든 화면 공용) ----------
+     PC(900px 이상): 1440 × 1024 무대를 화면에 맞춰 축소·확대
+     모바일(900px 미만): 402 × 874 모바일 무대를 모든 화면에서 똑같이 폭에 맞춤
+                        (화면보다 길면 페이지가 아래로 스크롤) */
+  var stages = document.querySelectorAll('[data-ps-stage]');
+  var MOBILE_W = 402, MOBILE_H = 874;
+  function fit() {
+    var w = window.innerWidth, h = window.innerHeight;
+    var mobile = w < 900;
+    stages.forEach(function (st) {
+      var s;
+      var mode = st.getAttribute('data-ps-mobile');
+      if (mobile && mode === 'width') s = w / MOBILE_W;                     /* 메인: 폭 맞춤 + 세로 스크롤 */
+      else if (mobile && mode) s = Math.min(w / MOBILE_W, h / MOBILE_H);    /* 나머지: 한 화면에 맞춤 */
+      else if (mobile) s = w / 960;
+      else s = Math.min(w / 1440, h / 1024);
+      st.style.setProperty('--ps-scale', s);
+      st.parentNode.style.setProperty('--ps-scale', s);   /* 모바일 화면 높이 계산용 */
+    });
+  }
+  fit();
+  window.addEventListener('resize', fit);
+
+  /* ---------- 1-1. 대표 이미지 없는 글 표시 (갤러리형) ---------- */
+  document.querySelectorAll('.ps-gallery__thumb').forEach(function (t) {
+    if (!t.querySelector('img')) t.parentNode.classList.add('is-noimg');
+  });
+
+  /* ---------- 1-4. 글이 하나도 없는 목록 · 검색 결과 안내 ---------- */
+  document.querySelectorAll('.ps-gallery__list').forEach(function (ul) {
+    if (ul.querySelector('.ps-gallery__item')) return;
+    var p = document.createElement('p');
+    p.className = 'ps-gallery__empty';
+    p.textContent = document.body.id === 'tt-body-search' ? '검색 결과가 없어요.' : '아직 글이 없어요.';
+    ul.parentNode.insertBefore(p, ul.nextSibling);
+  });
+
+  /* ---------- 1-5. 무한 스크롤: 목록 끝에 닿으면 다음 페이지 글을 불러와 이어 붙이기 ---------- */
+  document.querySelectorAll('.ps-gallery').forEach(function (box) {
+    var list = box.querySelector('.ps-gallery__list');
+    var more = box.querySelector('.ps-gallery__more');
+    var nextOf = function (root) {
+      var a = root.querySelector('.ps-paging__next[href]');
+      return a ? a.href : '';
+    };
+    var next = nextOf(box), loading = false;
+    if (!list || !next) return;
+
+    function load() {
+      if (loading || !next) return;
+      loading = true;
+      if (more) more.hidden = false;
+      fetch(next, { credentials: 'same-origin' })
+        .then(function (r) { return r.text(); })
+        .then(function (html) {
+          var doc = new DOMParser().parseFromString(html, 'text/html');
+          doc.querySelectorAll('.ps-gallery__list .ps-gallery__item').forEach(function (li) {
+            var t = li.querySelector('.ps-gallery__thumb');
+            if (t && !t.querySelector('img')) t.parentNode.classList.add('is-noimg');
+            list.appendChild(document.importNode(li, true));
+          });
+          var g = doc.querySelector('.ps-gallery');
+          next = g ? nextOf(g) : '';
+        })
+        .catch(function () { next = ''; })
+        .then(function () {
+          loading = false;
+          if (more) more.hidden = true;
+          check();                      /* 아직 스크롤이 안 생길 만큼 짧으면 한 번 더 */
+        });
+    }
+    var horizontal = isSlider(box);
+    function check() {
+      if (horizontal) {                 /* 갤러리형 슬라이드: 끝에서 1장 반 남으면 미리 불러오기 */
+        if (box.scrollLeft + box.clientWidth >= box.scrollWidth - box.clientWidth * 1.5) load();
+      } else if (box.scrollTop + box.clientHeight >= box.scrollHeight - 120) load();
+    }
+    box.addEventListener('scroll', check, { passive: true });
+    check();
+  });
+
+  /* 갤러리형(검색 결과 제외)이면 가로 슬라이드 */
+  function isSlider(box) {
+    return !!box.closest('.ps-listpage--gallery') && document.body.id !== 'tt-body-search';
+  }
+
+  /* ---------- 1-6. 갤러리형 슬라이드: 썸네일 한 장씩 넘기기 ----------
+     마우스 휠 · 좌우 화살표 · 키보드 ←→ · 휴대폰 스와이프 */
+  document.querySelectorAll('.ps-listpage--gallery .ps-gallery').forEach(function (box) {
+    if (!isSlider(box)) return;
+    var stage = box.closest('.ps-stage');
+    var prev = stage.querySelector('.ps-slide-btn--prev');
+    var next = stage.querySelector('.ps-slide-btn--next');
+    var lock = false;
+
+    function go(dir) {
+      box.scrollBy({ left: dir * box.clientWidth, behavior: 'smooth' });
+    }
+    function update() {
+      prev.disabled = box.scrollLeft < 5;
+      next.disabled = box.scrollLeft + box.clientWidth >= box.scrollWidth - 5;
+    }
+    prev.addEventListener('click', function () { go(-1); });
+    next.addEventListener('click', function () { go(1); });
+
+    /* 휠 한 번 = 한 장 (연속으로 굴려도 0.5초에 한 장씩) */
+    box.addEventListener('wheel', function (e) {
+      var d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      if (!d) return;
+      e.preventDefault();
+      if (lock) return;
+      lock = true;
+      go(d > 0 ? 1 : -1);
+      setTimeout(function () { lock = false; }, 500);
+    }, { passive: false });
+
+    document.addEventListener('keydown', function (e) {
+      if (/input|textarea/i.test(e.target.tagName)) return;
+      if (e.key === 'ArrowRight') go(1);
+      if (e.key === 'ArrowLeft') go(-1);
+    });
+
+    box.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    new MutationObserver(update).observe(box.querySelector('.ps-gallery__list'), { childList: true });  /* 다음 글을 불러오면 화살표 다시 켜기 */
+    update();
+  });
+
+  /* ---------- 1-3. 비밀댓글: '[비밀댓글]' 글자 떼기 (자물쇠 아이콘으로 대신 표시) ----------
+     티스토리는 댓글을 등록·삭제하면 새로고침 없이 댓글 목록만 다시 그려서,
+     처음 한 번이 아니라 댓글 영역이 바뀔 때마다 다시 떼어 냄 */
+  (function () {
+    var MARK = /[ \t ]*[\[［]\s*비밀\s*댓글\s*[\]］]/g;
+    function strip(root) {
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+      var hits = [], n;
+      while ((n = walker.nextNode())) { MARK.lastIndex = 0; if (MARK.test(n.nodeValue)) hits.push(n); }
+      hits.forEach(function (t) { t.nodeValue = t.nodeValue.replace(MARK, ''); });
+    }
+    function run() {
+      document.querySelectorAll('.ps-cmt').forEach(function (c) { strip(c); });
+    }
+    run();
+    document.addEventListener('DOMContentLoaded', run);
+    window.addEventListener('load', run);
+    var timer = 0;
+    new MutationObserver(function () {
+      clearTimeout(timer);
+      timer = setTimeout(run, 30);      /* 바뀐 직후 한 번에 모아서 처리 */
+    }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  })();
+
+  /* ---------- 1-2. 본문 페이지: 항상 글 맨 위(제목)부터 보이게 ----------
+     티스토리 스크립트가 로딩 뒤에 글 영역을 스크롤하는 경우가 있어서
+     처음 몇 초 동안 여러 번 맨 위로 되돌림 — 방문자가 직접 스크롤하면 바로 중단 */
+  (function () {
+    var posts = document.querySelectorAll('.ps-post');
+    if (!posts.length) return;
+    var userMoved = false;
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) {
+      window.addEventListener(ev, function () { userMoved = true; }, { passive: true, capture: true });
+    });
+    function toTop() {
+      if (userMoved) return;
+      posts.forEach(function (p) { p.scrollTop = 0; });
+    }
+    toTop();
+    window.addEventListener('load', toTop);
+    [300, 800, 1500, 2500].forEach(function (t) { setTimeout(toTop, t); });
+  })();
+
+  /* ---------- 2. 비어 있는 링크는 클릭 안 되게 ---------- */
+  document.querySelectorAll('[data-ps-link]').forEach(function (a) {
+    var v = a.getAttribute('href');
+    if (!v || !v.trim()) { a.removeAttribute('href'); a.classList.add('is-nolink'); }
+  });
+
+  /* ---------- 3. 플레이리스트 (유튜브) ---------- */
+  var box = document.getElementById('psPlaylist');
+  if (box) {
+    var url   = (box.getAttribute('data-url') || '').trim();
+    var cover = document.getElementById('psCover');
+    var song  = document.getElementById('psSong');
+    var bar   = document.getElementById('psBar');
+    var id    = ytId(url);
+
+    if (!id) {
+      box.classList.add('is-static');                 /* 링크 없음: 장식용 */
+    } else {
+      /* 3-1. 커버: 직접 올린 이미지가 없으면 유튜브 썸네일 */
+      if (!cover.querySelector('img')) {
+        var img = new Image();
+        img.alt = '';
+        img.src = 'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg';
+        cover.appendChild(img);
+      }
+
+      /* 3-2. 제목: 직접 입력한 제목이 없으면 영상 제목 */
+      if (!song.textContent.trim()) {
+        song.textContent = 'Loading…';
+        getTitle(url).then(function (t) { song.textContent = t || ''; });
+      }
+
+      /* 3-3. 재생: 숨겨진 유튜브 플레이어 */
+      var player = null, timer = null;
+      var api = document.createElement('script');
+      api.src = 'https://www.youtube.com/iframe_api';
+      document.head.appendChild(api);
+      window.onYouTubeIframeAPIReady = function () {
+        player = new YT.Player('psYT', {
+          width: 200, height: 200, videoId: id,
+          playerVars: { controls: 0, playsinline: 1, loop: 1, playlist: id, rel: 0 },
+          events: { onStateChange: onState }
+        });
+      };
+      function onState(e) {
+        var playing = e.data === YT.PlayerState.PLAYING;
+        box.classList.toggle('is-playing', playing);
+        clearInterval(timer);
+        if (playing) timer = setInterval(progress, 500);
+      }
+      function progress() {
+        var d = player.getDuration();
+        if (d) bar.style.width = (player.getCurrentTime() / d * 100) + '%';
+      }
+      document.getElementById('psPlay').addEventListener('click', function () {
+        if (player && player.playVideo) player.playVideo();
+      });
+      document.getElementById('psPause').addEventListener('click', function () {
+        if (player && player.pauseVideo) player.pauseVideo();
+      });
+    }
+  }
+
+  /* 유튜브 링크에서 영상 ID 뽑기 (youtu.be · watch?v= · shorts · embed · music.youtube.com) */
+  function ytId(u) {
+    var m = u.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/);
+    return m ? m[1] : '';
+  }
+  /* 영상 제목 가져오기 (noembed → 유튜브 oEmbed 순서로 시도) */
+  function getTitle(u) {
+    var watch = 'https://www.youtube.com/watch?v=' + ytId(u);
+    return fetch('https://noembed.com/embed?url=' + encodeURIComponent(watch))
+      .then(function (r) { return r.json(); })
+      .then(function (d) { if (d && d.title) return d.title; throw 0; })
+      .catch(function () {
+        return fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent(watch))
+          .then(function (r) { return r.json(); })
+          .then(function (d) { return d.title; })
+          .catch(function () { return ''; });
+      });
+  }
+})();
+</script>
+
+
+<a href="../index.html" style="position:fixed;left:16px;bottom:16px;z-index:2147483647;padding:7px 14px;border-radius:999px;background:rgba(23,23,23,.78);color:#f5f5f5;font:500 12px/1.2 Pretendard,system-ui,sans-serif;letter-spacing:-.01em;text-decoration:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)">← Skin Samples</a></body>
+</html>

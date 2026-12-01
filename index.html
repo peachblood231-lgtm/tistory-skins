@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tistory Skin Samples — MUNYAK</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+  :root { --bg: #f5f5f5; --ink: #171717; --sub: #6b6b6b; --line: #dcdcdc; --accent: #ec4a21; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: 'Pretendard Variable', Pretendard, system-ui, sans-serif;
+    letter-spacing: -0.02em; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: clamp(28px, 6vw, 80px) clamp(20px, 4vw, 48px) 80px; }
+  header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 40px;
+           padding-bottom: 28px; border-bottom: 1px solid var(--ink); }
+  h1 { font-size: clamp(34px, 5.4vw, 72px); font-weight: 600; line-height: 1; letter-spacing: -0.035em; }
+  .by { font-size: 14px; color: var(--sub); line-height: 1.6; text-align: right; }
+  .by strong { color: var(--ink); font-weight: 600; }
+  .note { margin: 22px 0 44px; font-size: 14px; color: var(--sub); line-height: 1.7; }
+  ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 40px 28px; }
+  a.card { display: block; color: inherit; text-decoration: none; }
+  .shot { aspect-ratio: 16 / 10; overflow: hidden; background: #e8e8e8; }
+  .shot img { width: 100%; height: 100%; object-fit: cover; display: block;
+              transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1); }
+  a.card:hover .shot img { transform: scale(1.04); }
+  .meta { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 12px; margin-top: 14px; font-size: 14px; align-items: baseline; }
+  .num { color: var(--sub); font-variant-numeric: tabular-nums; }
+  .name { font-weight: 600; font-size: 17px; }
+  .go { color: var(--sub); transition: color 200ms; }
+  a.card:hover .go { color: var(--accent); }
+  .desc { grid-column: 2 / 4; color: var(--sub); line-height: 1.55; word-break: keep-all; }
+  .pages { grid-column: 2 / 4; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .pages a { font-size: 12px; color: var(--ink); text-decoration: none; padding: 3px 10px;
+             border: 1px solid var(--line); border-radius: 999px; transition: border-color 200ms, color 200ms; }
+  .pages a:hover { border-color: var(--accent); color: var(--accent); }
+  footer { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 12px; color: var(--sub); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Tistory Skin<br>Samples</h1>
+    <p class="by"><strong>Commission · MUNYAK</strong><br>Design &amp; HTML / CSS / JS</p>
+  </header>
+  <p class="note">
+    의뢰받아 디자인하고 코딩한 티스토리 스킨이에요. 실제 블로그 대신 샘플 글로 채운 페이지라서,<br>
+    메뉴와 카테고리를 눌러 각 화면을 직접 둘러볼 수 있어요. 글과 사진은 모두 예시예요.
+  </p>
+
+  <ul>
+    <li>
+      <a class="card" href="lavender/index.html">
+        <div class="shot"><img src="thumbs/lavender.jpg" alt="Lavender Diary 메인 화면"></div>
+      </a>
+      <div class="meta">
+        <span class="num">01</span><strong class="name">Lavender Diary</strong><a class="go" href="lavender/index.html">View ↗</a>
+        <p class="desc">연보라 다이어리 보드 — 로딩 화면, 갤러리형·목록형 글 목록, 본문·댓글</p>
+        <div class="pages"><a href="lavender/index.html">메인</a><a href="lavender/list.html">갤러리형</a><a href="lavender/list-text.html">목록형</a><a href="lavender/post.html">본문</a></div>
+      </div>
+    </li>
+    <li>
+      <a class="card" href="kitsch/index.html">
+        <div class="shot"><img src="thumbs/kitsch.jpg" alt="Kitsch Room 메인 화면"></div>
+      </a>
+      <div class="meta">
+        <span class="num">02</span><strong class="name">Kitsch Room</strong><a class="go" href="kitsch/index.html">View ↗</a>
+        <p class="desc">키치한 핑크 데스크톱 — 글로 일정을 채우는 캘린더, 사진 아카이브</p>
+        <div class="pages"><a href="kitsch/index.html">메인</a><a href="kitsch/calendar.html">캘린더</a><a href="kitsch/archive.html">아카이브</a><a href="kitsch/post.html">본문</a></div>
+      </div>
+    </li>
+  </ul>
+
+  <footer>© MUNYAK · 스킨 디자인과 코드의 무단 사용·배포를 금지합니다.</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script>window.__TT_PATH="/category/Calendar";</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kitsch Room</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BM+Dohyeon&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+
+<script>
+(function () {
+  var path = __TT_PATH;
+  if (path === '/' || path === '') {
+    document.documentElement.classList.add('is-home');
+  }
+  if (path.indexOf('/category/Calendar') === 0) {
+    document.documentElement.classList.add('is-calendar');
+  }
+  if (path.indexOf('/category/Archive') === 0) {
+    document.documentElement.classList.add('is-archive');
+  }
+  if (/^\/\d+\/?$/.test(path)) {
+    document.documentElement.classList.add('is-post');
+  }
+})();
+</script>
+
+<style>
+
+:root {
+  --pink-strong: #FF96D5;
+  --pink-mid: #F569D4;
+  --pink-soft: #FFB7E2;
+  --pink-pale: #F6EFF5;
+  --plum-text: #895574;
+  --gray-slot: #D9D9D9;
+}
+* { box-sizing: border-box; }
+
+html.is-calendar .site-bg {
+  height: auto !important;
+}
+html.is-calendar .site-bg img {
+  height: auto !important;
+  object-fit: initial !important;
+}
+
+html.is-home,
+html.is-home body {
+  overflow: hidden;
+  height: 100%;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #fff;
+}
+
+.site-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  z-index: 0;
+}
+.site-bg img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: initial;
+  object-position: center;
+}
+
+.skin {
+  position: relative;
+  width: 1440px;
+  height: 920px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: transparent;
+  font-family: 'Pretendard', sans-serif;
+  z-index: 1;
+}
+
+.skin__garland {
+  position: absolute;
+  left: 9.7%;
+  top: 25px;
+  width: 1160px;
+  height: 340px;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.skin__garland img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.profile__layout {
+  position: absolute;
+  left: 7%;
+  top: 27%;
+  width: 35%;
+  height: 35%;
+  z-index: 5;
+}
+.profile__layout img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.profile__photo {
+  position: absolute;
+  left: 180px;
+  top: 290px;
+  width: 200px;
+  height: 200px;
+  z-index: 20;
+}
+.profile__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.my-nickname {
+  position: absolute;
+  left: 390px;
+  top: 445px;
+  margin: 0;
+  color: var(--plum-text);
+  font-family: 'BM Dohyeon', sans-serif;
+  font-size: 20px;
+  z-index: 20;
+}
+.my-blogname {
+  position: absolute;
+  left: 390px;
+  top: 470px;
+  margin: 0;
+  color: var(--plum-text);
+  font-family: 'Pretendard';
+  font-size: 16px;
+  z-index: 20;
+}
+
+.skin_header_bg {
+  position: absolute;
+  left: 0;
+  top: 65px;
+  width: 1440px;
+  height: 255px;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.skin_header_bg img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  }
+
+.skin__header-panel {
+  position: absolute;
+  left: 9.7%;
+  top: 100px;
+  width: 1160px;
+  height: 210px;
+  background: #d9d9d9;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.skin__header-panel img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.skin__main {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+}
+
+.playlist__body {
+  position: absolute;
+  left: 11.4%;
+  top: 62%;
+  width: 378px;
+  height: 170px;
+  z-index: 1;
+}
+
+.playlist__body img{
+  width: 100%;
+  height: 100%;
+}
+
+.playlist__art {
+  position: absolute;
+  left: 6%;
+  top: 28%;
+  width: 90px;
+  height: 90px;
+  border-radius: 1000px;
+  background: var(--gray-slot);
+  z-index: 2;
+}
+
+.playlist__progress {
+  position: absolute;
+  left: 33%;
+  top: 70%;
+  width: 220px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 2;
+}
+.playlist__play {
+  border: none;
+  background: none;
+  padding: 0;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+.playlist__play img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.playlist__track {
+  position: relative;
+  flex: 1;
+  height: 6px;
+  background: var(--pink-soft);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.playlist__dot {
+  position: absolute;
+  left: 0%;   
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--pink-mid);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  pointer-events: none;   
+}
+
+.playlist__play:active,
+.playlist__play:focus {
+  background: none;
+  outline: none;
+}
+
+.playlist__music {
+  position: absolute;
+  width: 200px;
+  left: 35%;
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0;
+  color: var(--pink-strong);
+  font-family: 'Pretendard';
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.playlist__music, .ca_playlist__music {
+  overflow: hidden;
+  white-space: nowrap;
+}
+.marquee-text {
+  display: inline-block;
+  white-space: nowrap;
+  will-change: transform;
+}
+@keyframes music-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(var(--marquee-distance, 0px)); }
+}
+
+.content-frame{
+  position: absolute;
+  left: 40%;
+  top: 35%;
+  margin: 0;
+  z-index: 1;
+}
+
+.content-frame img{
+  display: block;
+  width: 65%;
+  height: 65%;
+  object-fit: cover;
+  object-position: center;  
+}
+
+.content-frame__inner {
+  position: absolute;
+  top: 27px;
+  left: 32px;
+  width: 57.5%;
+  height: 85%;
+  border-radius: 26px;
+  background: var(--gray-slot);
+  overflow: hidden;
+  z-index: 2;
+}
+
+.content-frame__inner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.side-nav {
+  position: absolute;
+  left: 1150px;
+  top: 340px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.side-nav__item {
+  position: relative;
+  display: block;
+  width: 114.66px;
+  height: 102.02px;
+  text-decoration: none;
+}
+
+.side-nav__item {
+  position: relative;
+  display: block;
+  width: 114.66px;
+  height: 102.02px;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+  transform-origin: center;
+}
+.side-nav__item:hover {
+  transform: scale(1.15);
+}
+
+.side-nav__item img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+.side-nav__item span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 58%;
+  transform: translateY(-50%);
+  text-align: center;
+  color: #fff;
+  font-family: 'BM Dohyeon', sans-serif;
+  font-size: 14px;
+}
+
+.page--home, .page--calendar { display: none; }
+html.is-home .page--home { display: block; }
+html.is-calendar .page--calendar { display: block; }
+
+html.is-calendar .skin {
+  height: 1650px;
+}
+
+.itsme {
+  position: absolute;
+  left: 11%; top: 15%;
+  width: 260px; height: 420px;
+  z-index: 1;
+}
+
+.itsme img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.itsme__photo { position: absolute; left: 26px; top: 60px; width: 200px; height: 200px; background: var(--gray-slot); overflow: hidden; }
+.itsme__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.itsme__nickname { position: absolute; left: 30px; top: 280px; margin: 0; color: var(--plum-text); font-family: 'BM Dohyeon', sans-serif; font-size: 20px; }
+.itsme__blogname { position: absolute; left: 30px; top: 310px; margin: 0; color: var(--plum-text); font-family: 'Pretendard', sans-serif; font-size: 16px; }
+
+:root {
+  --cal-card-left: 30%;
+  --cal-card-top: 20%;
+  --cal-card-width: 700px;
+  --cal-card-height: 620px;
+}
+
+.cal-card {
+  position: absolute;
+  left: var(--cal-card-left);
+  top: var(--cal-card-top);
+  width: var(--cal-card-width);
+  height: var(--cal-card-height);
+  background: #F7F7F7; border-radius: 40px;
+  box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.25), -2px 0 8px rgba(0, 0, 0, 0.10);
+  overflow: hidden; z-index: 3;
+}
+
+.cal-card__header {
+  position: absolute; left: 0; top: 0; width: 100%; height: 116px;
+  background: var(--pink-soft);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  padding-left: 39px;
+}
+
+.cal-card__month {
+  position: absolute;
+  top: 50%;
+  left: 5%;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.cal-card__month-text {
+  color: #f7f7f7;
+  font-family: 'BM Dohyeon', sans-serif;
+  font-size: 28px;
+}
+.cal-card__month-text .cal-year { 
+  font-size: 18px; margin-left: 10px; vertical-align: under; }
+
+.cal-card__nav-btn {
+  border: none;
+  background: none;
+  padding: 0;
+  width: 22px;
+  height: 30px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cal-card__nav-btn img {
+  width: 70%;
+  height: 70%;
+  display: block;
+}
+
+.cal-card__add-btn {
+  position: absolute; right: 20px; top: 77px; width: 100px; height: 30px;
+  border: none; border-radius: 100px; background: #F7F7F7;
+  color: var(--pink-soft); font-family: 'Pretendard', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer;
+  display: flex;              
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;     
+}
+
+.cal-card__frame { position: absolute; left: 20px; top: 10%; width: 660px; height: 540px; border: 2px dashed var(--pink-strong); border-radius: 30px; overflow: hidden; z-index: 1; }
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-auto-rows: 100px;
+  padding: 76px 10px 0;   
+}
+.cal-grid__day { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 4px; font-family: 'Pretendard', sans-serif; font-size: 20px; color: #171717; }
+.cal-grid__day.is-sun { color: var(--pink-strong); }
+.cal-grid__day.is-sat { color: var(--pink-mid); }
+.cal-grid__day.is-other { color: rgba(0, 0, 0, 0.4); }
+.cal-grid__day.is-other.is-sat { color: rgba(247, 137, 203, 0.4); }
+.cal-grid__day.is-today { color: #fff; font-weight: 500; }
+.cal-grid__day.is-today .cal-grid__num::before {
+  content: ''; position: absolute; top: -60%; left: 50%; transform: translateX(-50%);
+  width: 56px; height: 56px; background: var(--pink-soft); border-radius: 12px; z-index: -1;
+}
+.cal-grid__num { position: relative; z-index: 1; cursor: pointer;}
+.cal-grid__dots { display: flex; gap: 6px; height: 6px; z-index:6;}
+.cal-grid__dot { width: 6px; height: 6px; border-radius: 9999px; background: #D31185;}
+
+.event-list {
+  position: absolute;
+  left: var(--cal-card-left);
+  top: calc(var(--cal-card-top) + var(--cal-card-height) + 20px);
+  width: var(--cal-card-width);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.event-row {
+  position: relative;
+  width: 100%;
+  height: 60px;
+  background: #F7F7F7;
+  border-radius: 100px;
+  box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.25), -2px 0 8px rgba(0, 0, 0, 0.10);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 35px;
+  z-index: 4;
+}
+
+.event-name{
+ color: #D31185;
+ font-weight: 600;
+}
+
+.ca_playlist__body {
+  position: absolute;
+  left: 11%; top: 41%;
+  width: 260px; height: 105px;
+  z-index: 1;
+}
+
+.ca_playlist__body img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cal-playlist__titlebar {
+  position: absolute; left: 0; top: 0; width: 100%; height: 30px;
+  background: linear-gradient(180deg, #F7D2E8 0%, #F386C7 100%);
+  border: 3px solid var(--pink-mid); display: flex; align-items: center;
+}
+.ca_playlist__progress {
+  position: absolute;
+  left: 7%;
+  top: 62%;
+  width: 220px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 2;
+}
+
+.ca_playlist__play {
+  border: none;
+  background: none;
+  padding: 0;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+.ca_playlist__play img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ca_playlist__track {
+  position: relative;
+  flex: 1;
+  height: 6px;
+  background: var(--pink-soft);
+  border-radius: 999px;
+}
+
+.ca_playlist__dot {
+  position: absolute;
+  left: 60%;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--pink-mid);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.ca_playlist__play:active,
+.ca_playlist__play:focus {
+  background: none;
+  outline: none;
+  color: var(--pink-mid);
+}
+
+.ca_playlist__music {
+  position: absolute;
+  width: 150px;
+  left: 10%;
+  top: 42%;
+  margin: 0;
+  color: var(--pink-strong);
+  font-family: 'Pretendard';
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.cal-grid__day.has-event {
+  cursor: pointer;
+}
+.cal-grid__day.has-event .cal-grid__num {
+  position: relative;
+  z-index: 2;
+}
+.cal-grid__day.has-event:hover .cal-grid__num::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px; height: 40px;
+  background: radial-gradient(circle, rgba(255,183,226,0.6) 0%, rgba(255,150,213,0) 60%, transparent 80%);
+  border-radius: 50%;
+  z-index: -1;
+}
+
+.cal-day-popup {
+  position: absolute;
+  top: 8px;
+  left: 100%;
+  margin-left: 8px;
+  width: 220px;
+  background: var(--pink-pale);
+  border: 1px solid var(--pink-mid);
+  border-radius: 16px;
+  padding: 12px 16px;
+  z-index: 50;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+  text-align: left;
+}
+.cal-grid__day.has-event:hover .cal-day-popup {
+  opacity: 1;
+  visibility: visible;
+}
+.cal-grid__day.is-sat .cal-day-popup,
+.cal-grid__day.is-fri .cal-day-popup,
+.cal-grid__day.is-thur .cal-day-popup {
+  left: auto;
+  right: 100%;
+  margin-left: 0;
+  margin-right: 8px;
+}
+
+.cal-day-popup__date {
+  font-family: 'Pretendard', sans-serif;
+  font-size: 14px;
+  color: var(--pink-strong);
+  border-bottom: 1px dashed var(--pink-strong);
+  padding-bottom: 6px;
+  margin: 0 0 6px;
+}
+.cal-day-popup__event { margin-bottom: 8px; }
+.cal-day-popup__event:last-child { margin-bottom: 0; }
+.cal-day-popup__name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #171717;
+  margin: 0 0 4px;
+}
+.cal-day-popup__desc {
+  font-size: 13px;
+  color: #555;
+  line-height: 1.4;
+  margin: 0;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+html.is-archive .site-bg {
+  height: auto !important;
+}
+html.is-archive .site-bg img {
+  height: auto !important;
+  object-fit: initial !important;
+}
+
+.page--archive { display: none; }
+html.is-archive .page--archive { display: block; }
+
+html.is-archive .skin {
+  height: 1650px;
+  overflow: visible;  
+}
+
+
+.archive-title-wrap {
+  position: absolute;
+  left: calc(var(--cal-card-left) + 20px ) ;
+  top: calc(var(--cal-card-top) + 10px );
+  width: var(--cal-card-width);
+  z-index: 4;
+}
+.archive-title {
+  margin: 20px 20px 0 14px;
+  color: var(--pink-soft);
+  font-family: 'BM Dohyeon', sans-serif;
+  font-size: 42px;
+  z-index: 4;  
+}
+
+.archive-divider {
+  width: 90%;
+  height: 0;
+  border-top: 2px dashed var(--pink-soft);
+}
+
+.archive-frame {
+  position: absolute;
+  left: var(--cal-card-left);
+  top: var(--cal-card-top);
+  width: var(--cal-card-width);
+  min-height: calc(960px - var(--cal-card-top) - 40px);
+  background: #F7F7F7;
+  border-radius: 40px;
+  box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.25), -2px 0 8px rgba(0, 0, 0, 0.10);
+  z-index: 3;
+  padding: 110px 40px;
+}
+
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 200px;
+  gap: 14px;
+}
+.archive-item {
+  display: block;
+  width: 200px;
+  height: 200px;
+  background: var(--gray-slot);
+  border-radius: 20px;
+  overflow: hidden;
+  text-decoration: none;
+}
+.archive-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.archive-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #999;
+  font-family: 'Pretendard', sans-serif;
+  padding: 40px 0;
+}
+
+html.is-calendar .side-nav,
+html.is-archive .side-nav {
+  left: calc(var(--cal-card-left) + var(--cal-card-width) + 20px);
+}
+
+html.is-post .site-bg { height: auto !important; }
+html.is-post .site-bg img { height: auto !important; object-fit: initial !important; }
+
+html.is-post .skin { height: 1650px; overflow: visible; }
+
+.page--post { display: none; }
+html.is-post .page--post { display: block; }
+
+
+html.is-calendar .side-nav,
+html.is-archive .side-nav,
+html.is-post .side-nav {
+  left: calc(var(--cal-card-left) + var(--cal-card-width) + 40px);
+}
+
+
+.post-content {
+  font-family: 'Pretendard', sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #333;
+}
+.post-content img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 16px 0;
+  border-radius: 12px;
+}
+.post-content p {
+  margin: 0 0 16px;
+}
+.post-content figure {
+  margin: 0;
+}
+
+</style>
+</head>
+<body>
+
+<div class="site-bg" aria-hidden="true">
+  <img src="./images/bg.png" alt="">
+</div>
+
+<div class="skin" id="skin">
+
+  <div class="skin__garland">
+    <img src="./images/galand.png" alt="가랜드">
+  </div>
+
+  <div class="profile page--home">
+    <div class="profile__photo">
+      <img src="sample/profile.jpg" alt="프로필">
+    </div>
+    <h2 class="my-nickname">MUNYAK</h2>
+    <p class="my-blogname">Kitsch Room</p>
+    <div class="profile__layout">
+      <img src="./images/profile.png" alt="프로필배경">
+    </div>
+  </div>
+
+  <header class="skin__header">
+    <div class="skin_header_bg">
+      <img src="./images/header.png" alt="헤더배경">
+    </div>
+    <div class="skin__header-panel">
+      <img src="sample/header.jpg" alt="헤더 이미지">
+    </div>
+  </header>
+
+  <main class="skin__main">
+
+ <div class="page--home">
+    <section class="window window--playlist">
+      <div class="playlist__body">
+        <div id="ytPlayer" style="position:absolute; left:-9999px; width:1px; height:1px;"></div>
+        <img src="./images/playlist.png" alt="플리배경">
+        <div class="playlist__art" id="playlistArt"></div>
+        <div class="playlist__info">
+          <p class="playlist__music"><span id="musicName" class="marquee-text">음악 준비 중</span></p>
+          <div class="playlist__progress">
+            <button class="playlist__play" id="playBtn" aria-label="재생/정지">
+              <img id="playIcon" src="./images/play-icon.png" alt="재생">
+            </button>
+            <div class="playlist__track" id="playlistTrack">
+  <span class="playlist__dot" id="playlistDot"></span>
+</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-frame">
+      <img src="./images/hero.png" alt="메인배경">
+      <div class="content-frame__inner">
+        <img src="sample/hero.jpg" alt="메인 이미지">
+      </div>
+    </section>
+  </div>
+
+  <div class="page--calendar">
+    <div class="itsme">
+     <img src="./images/itsme.png" alt="캘린더화면프로필">
+          <div class="itsme__photo">
+            <img src="sample/profile.jpg" alt="프로필">
+          </div>
+          <h2 class="itsme__nickname">MUNYAK</h2>
+          <p class="itsme__blogname">Kitsch Room</p>
+    </div>
+
+      <section class="cal-card">
+       <div class="cal-card__header">
+           <div class="cal-card__month" id="calMonthLabel">
+             <button class="cal-card__nav-btn" id="calPrevBtn" aria-label="이전 달">
+              <img src="./images/pre.png" alt="이전 달">
+             </button>
+             <span class="cal-card__month-text" id="calMonthText"></span>
+             <button class="cal-card__nav-btn" id="calNextBtn" aria-label="다음 달">
+              <img src="./images/ne.png" alt="다음 달">
+             </button>
+          </div>
+             <a href="#" class="cal-card__add-btn">일정 추가하기</a>
+      </div>
+       <div class="cal-card__frame">
+        <div class="cal-grid" id="calGrid"></div>
+       </div>
+      </section>
+      
+      <ul class="event-list" id="calEventList"></ul>
+      
+      <section class="calendar--playlist">
+  <div class="ca_playlist__body">
+    <div id="ytPlayer2" style="position:absolute; left:-9999px; width:1px; height:1px;"></div>
+    <img src="./images/littlepl.png" alt="캘린더플리배경">
+    <div class="ca_playlist__info">
+      <p class="ca_playlist__music"><span id="musicName2" class="marquee-text">음악 준비 중</span></p>
+      <div class="ca_playlist__progress">
+        <button class="ca_playlist__play" id="playBtn2" aria-label="재생/정지">
+          <img id="playIcon2" src="./images/play-icon.png" alt="재생">
+        </button>
+        <div class="ca_playlist__track" id="playlistTrack2">
+          <span class="ca_playlist__dot" id="playlistDot2"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+    </div>
+
+    <div class="page--archive">
+      <div class="itsme">
+        <img src="./images/itsme.png" alt="캘린더화면프로필">
+        <div class="itsme__photo">
+          <img src="sample/profile.jpg" alt="프로필">
+        </div>
+        <h2 class="itsme__nickname">MUNYAK</h2>
+        <p class="itsme__blogname">Kitsch Room</p>
+      </div>
+
+      <div class="archive-title-wrap">
+        <h2 class="archive-title">Archive</h2>
+        <div class="archive-divider"></div>
+      </div>
+
+      <div class="archive-frame">
+        <div class="archive-grid" id="archiveGrid"></div>
+      </div>
+
+      <section class="calendar--playlist">
+  <div class="ca_playlist__body">
+    <div id="ytPlayer3" style="position:absolute; left:-9999px; width:1px; height:1px;"></div>
+    <img src="./images/littlepl.png" alt="캘린더플리배경">
+    <div class="ca_playlist__info">
+      <p class="ca_playlist__music"><span id="musicName3" class="marquee-text">음악 준비 중</span></p>
+      <div class="ca_playlist__progress">
+        <button class="ca_playlist__play" id="playBtn3" aria-label="재생/정지">
+          <img id="playIcon3" src="./images/play-icon.png" alt="재생">
+        </button>
+        <div class="ca_playlist__track" id="playlistTrack3">
+          <span class="ca_playlist__dot" id="playlistDot3"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+    
+
+    <nav class="side-nav">
+      <a class="side-nav__item" href="index.html">
+        <img src="./images/nav-home.png" alt="HOME">
+        <span></span>
+      </a>
+      <a class="side-nav__item" href="calendar.html">
+        <img src="./images/nav-calendar.png" alt="Calendar">
+        <span></span>
+      </a>
+      <a class="side-nav__item" href="archive.html">
+        <img src="./images/nav-archive.png" alt="Archive">
+        <span></span>
+      </a>
+    </nav>
+
+  </main>
+</div>
+
+<script>
+(function () {
+  var rawLinks = [
+    "",
+    "",
+    "",
+    "",
+    ""
+  ].filter(function (v) { return v && v.trim() !== ""; });
+
+  if (rawLinks.length === 0) return;
+
+  function extractId(url) {
+    var m = url.match(/(?:youtu\.be\/|v=|embed\/)([A-Za-z0-9_-]{11})/);
+    return m ? m[1] : null;
+  }
+  var videoIds = rawLinks.map(extractId).filter(Boolean);
+  if (videoIds.length === 0) return;
+
+  var current = 0;
+  var player;
+
+  var isSeeking = false;
+
+function setProgress(percent) {
+  ['playlistDot', 'playlistDot2', 'playlistDot3', 'playlistDot4'].forEach(function (id) {
+    var dot = document.getElementById(id);
+    if (dot) dot.style.left = percent + '%';
+  });
+}
+
+function updateProgressUI() {
+  if (!player || isSeeking) return;  
+  try {
+    var duration = player.getDuration();
+    if (!duration) return;
+    var currentTime = player.getCurrentTime();
+    setProgress((currentTime / duration) * 100);
+  } catch (e) {}
+}
+setInterval(updateProgressUI, 300);
+
+function wireTrack(id) {
+  var track = document.getElementById(id);
+  if (!track) return;
+  var dragging = false;
+  var pendingRatio = null;
+
+  function moveTo(clientX) {
+    var rect = track.getBoundingClientRect();
+    var ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+    pendingRatio = ratio;
+    setProgress(ratio * 100);   
+  }
+
+  function commitSeek() {
+    if (pendingRatio === null || !player) return;
+    try {
+      var duration = player.getDuration();
+      player.seekTo(duration * pendingRatio, true);   
+    } catch (e) {}
+    pendingRatio = null;
+  }
+
+  track.addEventListener('mousedown', function (e) {
+    dragging = true;
+    isSeeking = true;
+    moveTo(e.clientX);
+  });
+  window.addEventListener('mousemove', function (e) {
+    if (dragging) moveTo(e.clientX);
+  });
+  window.addEventListener('mouseup', function () {
+    if (dragging) { dragging = false; commitSeek(); isSeeking = false; }
+  });
+
+  track.addEventListener('touchstart', function (e) {
+    dragging = true;
+    isSeeking = true;
+    moveTo(e.touches[0].clientX);
+  });
+  window.addEventListener('touchmove', function (e) {
+    if (dragging) moveTo(e.touches[0].clientX);
+  });
+  window.addEventListener('touchend', function () {
+    if (dragging) { dragging = false; commitSeek(); isSeeking = false; }
+  });
+}
+
+wireTrack('playlistTrack');
+wireTrack('playlistTrack2');
+wireTrack('playlistTrack3');
+wireTrack('playlistTrack4');
+
+  function updateThumbnail(index) {
+    var art = document.getElementById('playlistArt');
+    if (!art) return;
+    art.style.backgroundImage = "url('https://img.youtube.com/vi/" + videoIds[index] + "/hqdefault.jpg')";
+    art.style.backgroundSize = 'cover';
+    art.style.backgroundPosition = 'center';
+  }
+
+  function applyMarquee(el) {
+  if (!el) return;
+  var container = el.parentElement;
+  if (!container) return;
+  var overflow = el.scrollWidth - container.clientWidth;
+  if (overflow > 0) {
+    var duration = Math.max(6, (overflow + 20) / 30);
+    el.style.setProperty('--marquee-distance', '-' + (overflow + 10) + 'px');
+    el.style.animation = 'music-marquee ' + duration + 's linear infinite alternate';
+  } else {
+    el.style.animation = 'none';
+    el.style.removeProperty('--marquee-distance');
+  }
+}
+
+function setMusicName(text) {
+  ['musicName', 'musicName2', 'musicName3', 'musicName4'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) {
+      el.textContent = text;
+      applyMarquee(el);
+    }
+  });
+}
+
+  function setPlayIcon(src) {
+    ['playIcon', 'playIcon2', 'playIcon3', 'playIcon4'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.src = src;
+    });
+  }
+
+  function updateNowPlayingText() {
+    try {
+      var data = player.getVideoData();
+      setMusicName(data.title || 'MUSIC NAME');
+    } catch (e) {}
+  }
+
+  function onPlayerStateChange(event) {
+    if (event.data === YT.PlayerState.PLAYING) {
+      updateNowPlayingText();
+      setPlayIcon('./images/stop-icon.png');
+    }
+    if (event.data === YT.PlayerState.PAUSED) {
+      setPlayIcon('./images/play-icon.png');
+    }
+    if (event.data === YT.PlayerState.ENDED) {
+      current = (current + 1) % videoIds.length;
+      player.loadVideoById(videoIds[current]);
+      updateThumbnail(current);
+    }
+  }
+
+  var tag = document.createElement('script');
+  tag.src = "https://www.youtube.com/iframe_api";
+  document.body.appendChild(tag);
+
+  window.onYouTubeIframeAPIReady = function () {
+    player = new YT.Player('ytPlayer', {
+      height: '90',
+      width: '90',
+      videoId: videoIds[0],
+      playerVars: { autoplay: 1, controls: 0 },
+      events: { onStateChange: onPlayerStateChange }
+    });
+    updateThumbnail(current);
+  };
+
+  function togglePlay() {
+    if (!player) return;
+    var state = player.getPlayerState();
+    if (state === YT.PlayerState.PLAYING) {
+      player.pauseVideo();
+    } else {
+      player.playVideo();
+    }
+  }
+
+  ['playBtn', 'playBtn2', 'playBtn3', 'playBtn4'].forEach(function (id) {
+    var btn = document.getElementById(id);
+    if (btn) btn.addEventListener('click', togglePlay);
+  });
+})();
+
+(function () {
+  var CATEGORY_NAME = "Calendar";
+  var monthNames = ['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
+
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function stripHtml(html) {
+    var tmp = document.createElement('div');
+    tmp.innerHTML = html;
+    return tmp.textContent || tmp.innerText || '';
+  }
+
+  var eventsData = {}; 
+  var today = new Date();
+  var viewYear = today.getFullYear();
+  var viewMonth = today.getMonth();
+
+  function renderCalendar() {
+    var year = viewYear;
+    var month = viewMonth;
+
+    var monthTextEl = document.getElementById('calMonthText');
+    monthTextEl.innerHTML = monthNames[month] + '<span class="cal-year">' + year + '</span>';
+
+    var firstWeekday = new Date(year, month, 1).getDay();
+    var daysInMonth = new Date(year, month + 1, 0).getDate();
+    var daysInPrevMonth = new Date(year, month, 0).getDate();
+    var totalCells = Math.ceil((firstWeekday + daysInMonth) / 7) * 7;
+
+    var grid = document.getElementById('calGrid');
+    grid.innerHTML = '';
+
+    var eventEntries = [];
+
+    for (var i = 0; i < totalCells; i++) {
+      var cell = document.createElement('div');
+      cell.className = 'cal-grid__day';
+
+      var dayNum, isOther = false, dateStr;
+
+      if (i < firstWeekday) {
+        dayNum = daysInPrevMonth - firstWeekday + i + 1;
+        isOther = true;
+        var pm = month === 0 ? 11 : month - 1;
+        var py = month === 0 ? year - 1 : year;
+        dateStr = py + '-' + pad(pm + 1) + '-' + pad(dayNum);
+      } else if (i >= firstWeekday + daysInMonth) {
+        dayNum = i - (firstWeekday + daysInMonth) + 1;
+        isOther = true;
+        var nm = month === 11 ? 0 : month + 1;
+        var ny = month === 11 ? year + 1 : year;
+        dateStr = ny + '-' + pad(nm + 1) + '-' + pad(dayNum);
+      } else {
+        dayNum = i - firstWeekday + 1;
+        dateStr = year + '-' + pad(month + 1) + '-' + pad(dayNum);
+      }
+
+      var weekday = i % 7;
+      if (weekday === 0) cell.classList.add('is-sun');
+      if (weekday === 4) cell.classList.add('is-thur');
+      if (weekday === 5) cell.classList.add('is-fri');   
+      if (weekday === 6) cell.classList.add('is-sat');
+      if (isOther) cell.classList.add('is-other');
+
+      var isToday = !isOther &&
+        dayNum === today.getDate() &&
+        month === today.getMonth() &&
+        year === today.getFullYear();
+      if (isToday) cell.classList.add('is-today');
+
+      var numSpan = document.createElement('span');
+      numSpan.className = 'cal-grid__num';
+      numSpan.textContent = dayNum;
+      cell.appendChild(numSpan);
+
+      var dayEvents = eventsData[dateStr];
+      if (dayEvents && dayEvents.length) {
+        cell.classList.add('has-event');
+
+        var dots = document.createElement('span');
+        dots.className = 'cal-grid__dots';
+        var dotCount = Math.min(dayEvents.length, 3);
+        for (var d = 0; d < dotCount; d++) {
+          var dot = document.createElement('i');
+          dot.className = 'cal-grid__dot';
+          dots.appendChild(dot);
+        }
+        cell.appendChild(dots);
+
+        var popup = document.createElement('div');
+        popup.className = 'cal-day-popup';
+
+        var popupDate = document.createElement('p');
+        popupDate.className = 'cal-day-popup__date';
+        popupDate.textContent = dateStr.replace(/-/g, '.');
+        popup.appendChild(popupDate);
+
+        dayEvents.forEach(function (ev) {
+          var evWrap = document.createElement('div');
+          evWrap.className = 'cal-day-popup__event';
+
+          var nameEl = document.createElement('p');
+          nameEl.className = 'cal-day-popup__name';
+          nameEl.textContent = ev.name;
+          evWrap.appendChild(nameEl);
+
+          if (ev.desc) {
+            var descEl = document.createElement('p');
+            descEl.className = 'cal-day-popup__desc';
+            descEl.textContent = ev.desc;
+            evWrap.appendChild(descEl);
+          }
+
+          popup.appendChild(evWrap);
+        });
+
+        cell.appendChild(popup);
+
+        if (!isOther) {
+          eventEntries.push({
+            date: dateStr,
+            names: dayEvents.map(function (ev) { return ev.name; })
+          });
+        }
+      }
+
+      grid.appendChild(cell);
+    }
+
+    eventEntries.sort(function (a, b) { return a.date.localeCompare(b.date); });
+
+    var listEl = document.getElementById('calEventList');
+    listEl.innerHTML = '';
+    eventEntries.forEach(function (entry) {
+      entry.names.forEach(function (name) {
+        var li = document.createElement('li');
+        li.className = 'event-row';
+
+        var dateSpan = document.createElement('span');
+        dateSpan.className = 'event-date';
+        dateSpan.textContent = entry.date.replace(/-/g, '.');
+
+        var nameSpan = document.createElement('span');
+        nameSpan.className = 'event-name';
+        nameSpan.textContent = name;
+
+        li.appendChild(dateSpan);
+        li.appendChild(nameSpan);
+        listEl.appendChild(li);
+      });
+    });
+  }
+
+  document.getElementById('calPrevBtn').addEventListener('click', function () {
+    viewMonth--;
+    if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+    renderCalendar();
+  });
+  document.getElementById('calNextBtn').addEventListener('click', function () {
+    viewMonth++;
+    if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+    renderCalendar();
+  });
+
+  fetch('feed.xml')
+    .then(function (res) { return res.text(); })
+    .then(function (str) {
+      var xml = new window.DOMParser().parseFromString(str, "text/xml");
+      var items = xml.querySelectorAll("item");
+
+      items.forEach(function (item) {
+        var categoryEl = item.querySelector("category");
+        var category = categoryEl ? categoryEl.textContent.trim() : "";
+        if (category !== CATEGORY_NAME) return;
+
+        var titleEl = item.querySelector("title");
+        var title = titleEl ? titleEl.textContent : "";
+        var m = title.match(/^(\d{4}-\d{2}-\d{2})\s*\|\s*(.+)$/);
+        if (!m) return;
+
+        var date = m[1];
+        var name = m[2].trim();
+
+        var descEl = item.querySelector("description");
+        var descRaw = descEl ? descEl.textContent : "";
+        var desc = stripHtml(descRaw);
+
+        if (!eventsData[date]) eventsData[date] = [];
+        eventsData[date].push({ name: name, desc: desc });
+      });
+
+      renderCalendar();
+    })
+    .catch(function (e) {
+      console.error('일정 불러오기 실패:', e);
+      renderCalendar();
+    });
+})();
+
+(function () {
+  var grid = document.getElementById('archiveGrid');
+  if (!grid) return;
+
+  var CATEGORY_NAME = "Archive";
+
+  function extractThumbnail(html) {
+  if (!html) return null;
+  var m = html.match(/<img[^>]*?\ssrc=["']([^"']+)["']/i);
+  return m ? m[1] : null;
+}
+
+  fetch('feed.xml')
+    .then(function (res) { return res.text(); })
+    .then(function (str) {
+      var xml = new window.DOMParser().parseFromString(str, "text/xml");
+      var items = xml.querySelectorAll("item");
+
+      grid.innerHTML = '';
+
+      items.forEach(function (item) {
+        var categoryEl = item.querySelector("category");
+        var category = categoryEl ? categoryEl.textContent.trim() : "";
+        if (category !== CATEGORY_NAME) return;
+
+        var titleEl = item.querySelector("title");
+        var title = titleEl ? titleEl.textContent : "";
+
+        var linkEl = item.querySelector("link");
+        var link = linkEl ? linkEl.textContent : "#";
+
+        var thumb = null;
+        var contentEncoded = item.getElementsByTagName('content:encoded')[0];
+        if (contentEncoded) thumb = extractThumbnail(contentEncoded.textContent);
+
+        if (!thumb) {
+          var descEl = item.querySelector("description");
+          if (descEl) thumb = extractThumbnail(descEl.textContent);
+        }
+
+        var a = document.createElement('a');
+        a.className = 'archive-item';
+        a.href = link;
+        a.title = title;
+
+        if (thumb) {
+          var img = document.createElement('img');
+          img.src = thumb;
+          img.alt = title;
+          a.appendChild(img);
+        } else {
+          var noImg = document.createElement('span');
+          noImg.textContent = 'NO IMAGE';
+          noImg.style.color = '#999';
+          a.appendChild(noImg);
+        }
+
+        grid.appendChild(a);
+      });
+
+      if (!grid.children.length) {
+        var empty = document.createElement('p');
+        empty.className = 'archive-empty';
+        empty.textContent = '아직 게시물이 없어요.';
+        grid.appendChild(empty);
+      }
+    })
+    .catch(function (e) {
+      console.error('아카이브 불러오기 실패:', e);
+    });
+})();
+
+</script>
+
+<a href="../index.html" style="position:fixed;left:16px;bottom:16px;z-index:2147483647;padding:7px 14px;border-radius:999px;background:rgba(23,23,23,.78);color:#f5f5f5;font:500 12px/1.2 Pretendard,system-ui,sans-serif;letter-spacing:-.01em;text-decoration:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)">← Skin Samples</a></body>
+</html>
